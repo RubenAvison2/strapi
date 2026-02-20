@@ -1,0 +1,14 @@
+version: "3"
+services:
+  strapi:
+    build: .
+    image: strapi-app:latest
+    container_name: strapi
+    restart: unless-stopped
+    ports:
+      - "1337:1337"
+    environment:
+      DATABASE_CLIENT: sqlite
+      DATABASE_FILENAME: .tmp/data.db
+    volumes:
+      - ./app:/opt/app
